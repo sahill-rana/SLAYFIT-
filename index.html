@@ -2673,5 +2673,10 @@ Analyze the Pinterest inspiration (image if provided, or URL keywords/vibe) and 
       }, 100);
     }
   </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+  </script>
 </body>
 </html>
