@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Slay Fit INDIA — Gen Z AI Stylist & Reels Outfit Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Gen Z High-Fashion Design Tokens: Obsidian Dark Default + Editorial Light Mode */
+    :root {
+      --bg: #f6f5f9;
+      --bg-glow-1: rgba(255, 46, 126, 0.12);
+      --bg-glow-2: rgba(168, 85, 247, 0.12);
+      --card: rgba(255, 255, 255, 0.84);
+      --card-solid: #ffffff;
+      --card-elev: rgba(240, 238, 246, 0.92);
+      --ink: #09090b;
+      --mute: #646473;
+      --line: rgba(9, 9, 11, 0.1);
+      --acc: #ff2e7e;
+      --acc-2: #a855f7;
+      --lime: #84cc16;
+      --lime-ink: #09090b;
+      --silver: #e4e4e7;
+      --soft: rgba(255, 46, 126, 0.12);
+      --dock: rgba(255, 255, 255, 0.82);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090b;
+      --bg-glow-1: rgba(255, 46, 126, 0.18);
+      --bg-glow-2: rgba(168, 85, 247, 0.18);
+      --card: rgba(22, 22, 27, 0.72);
+      --card-solid: #141418;
+      --card-elev: rgba(34, 34, 42, 0.85);
+      --ink: #fafafa;
+      --mute: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.1);
+      --acc: #ff2e7e;
+      --acc-2: #a855f7;
+      --lime: #ccff00;
+      --lime-ink: #09090b;
+      --silver: #d4d4d8;
+      --soft: rgba(255, 46, 126, 0.16);
+      --dock: rgba(15, 15, 19, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 22%, var(--bg-glow-2), transparent 44%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font: 400 15px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.feed-mode {
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    /* Typography */
+    h1, h2, .display-font {
+      font-family: "Syne", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    h1 i {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--mute);
+    }
+
+    /* Sleek Editorial Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      height: 58px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .badge-in {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: var(--lime);
+      color: var(--lime-ink);
+      padding: 2px 7px;
+      border-radius: 99px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .mood-pill {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mood-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4px 16px 24px;
+    }
+
+    main.feed-container {
+      padding: 0 12px;
+      max-width: 500px;
+    }
+
+    /* Frosted Glassmorphism Cards */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-glow {
+      position: relative;
+      border: 1px solid rgba(255, 46, 126, 0.35);
+      box-shadow: 0 10px 34px rgba(255, 46, 126, 0.14);
+    }
+
+    input, select, textarea {
+      font: inherit;
+      color: var(--ink);
+      background: rgba(9, 9, 11, 0.42);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+      width: 100%;
+      margin-bottom: 10px;
+      min-width: 0;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    :root[data-theme="light"] input,
+    :root[data-theme="light"] select,
+    :root[data-theme="light"] textarea {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px rgba(255, 46, 126, 0.18);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Pill Buttons & Spring Micro-Interactions */
+    button {
+      font: inherit;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      color: #fff;
+      border: 0;
+      border-radius: 99px;
+      padding: 13px 20px;
+      font-weight: 700;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 22px rgba(255, 46, 126, 0.35);
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      width: auto;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border: 0;
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(204, 255, 0, 0.25);
+    }
+
+    .btn-pin {
+      background: linear-gradient(135deg, #e60023, #ff2e7e);
+      color: #fff;
+      border: 0;
+      border-radius: 99px;
+      padding: 8px 15px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ghost {
+      background: var(--card-elev);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 9px 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ghost:hover {
+      border-color: var(--acc);
+    }
+
+    .file {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px dashed rgba(255, 46, 126, 0.45);
+      border-radius: 99px;
+      padding: 8px 15px;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(255, 46, 126, 0.08);
+    }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px;
+    }
+
+    .chip {
+      background: var(--card-elev);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chip.on {
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 3px 14px rgba(255, 46, 126, 0.35);
+    }
+
+    /* Reels-Style Vertical Snap Feed */
+    .reels-viewport {
+      height: calc(100dvh - 144px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      border-radius: 28px;
+      scrollbar-width: none;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .reels-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reel-card {
+      height: 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #111115;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .reel-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #0e0e12;
+    }
+
+    .reel-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+      width: 100%;
+      height: 100%;
+      background: #09090b;
+      padding-bottom: 132px;
+    }
+
+    .reel-collage.count-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    .reel-collage.count-2 { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .reel-collage.count-3 .reel-piece:first-child { grid-row: span 2; }
+
+    .reel-piece {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .reel-piece-emoji {
+      font-size: 3.1rem;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .reel-piece-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fafafa;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reel-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.42) 0%,
+        rgba(9, 9, 11, 0) 26%,
+        rgba(9, 9, 11, 0.12) 52%,
+        rgba(9, 9, 11, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+
+    .reel-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .reel-pill {
+      background: rgba(9, 9, 11, 0.68);
+      backdrop-filter: blur(12px);
+      color: #fafafa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .reel-pill-lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border: 0;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .reel-bottom-info {
+      position: absolute;
+      left: 16px;
+      right: 76px;
+      bottom: 18px;
+      z-index: 3;
+      color: #fafafa;
+    }
+
+    .reel-creator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .reel-handle {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .reel-hashtags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .hash-tag {
+      color: var(--lime);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .reel-caption {
+      color: #e4e4e7;
+      font-size: 0.88rem;
+      line-height: 1.38;
+      margin: 0 0 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .shop-pill-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: #09090b;
+      border: 0;
+      border-radius: 99px;
+      padding: 8px 15px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Double-Tap Heart Burst */
+    .heart-burst {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 4.5rem;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 24px rgba(255, 46, 126, 0.65));
+      animation: burstAnim 0.75s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards;
+    }
+
+    @keyframes burstAnim {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+      35% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+      75% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+    }
+
+    /* Right-Side Floating Action Stack */
+    .reel-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 20px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .fab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: 0;
+      color: #fafafa;
+      padding: 0;
+    }
+
+    .fab-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(9, 9, 11, 0.68);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+    }
+
+    .fab-item.liked .fab-circle {
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      border-color: transparent;
+      animation: heartPop 0.36s ease;
+    }
+
+    .fab-item.saved .fab-circle {
+      background: rgba(204, 255, 0, 0.22);
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .fab-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-size: 0.66rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .fab-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    /* Closet & Outfit Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+      gap: 12px;
+    }
+
+    .it {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sw {
+      height: 106px;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .it div.t {
+      padding: 10px;
+      font-size: 0.88rem;
+      line-height: 1.3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .it small {
+      color: var(--mute);
+      display: block;
+      margin-top: 2px;
+      font-size: 0.75rem;
+    }
+
+    .it-actions {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: flex;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 9, 11, 0.72);
+      color: #fff;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .icon-btn:hover {
+      background: var(--acc);
+    }
+
+    .lock-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(9, 9, 11, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      z-index: 2;
+      backdrop-filter: blur(6px);
+    }
+
+    .lock-btn.locked {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: transparent;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--soft);
+      color: var(--acc);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    /* Outfit Collage in Create & Profile */
+    .fit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .fit .it {
+      border-radius: 0;
+      border: 0;
+    }
+
+    .fit .sw {
+      height: 122px;
+      font-size: 2.5rem;
+    }
+
+    .note {
+      background: var(--soft);
+      border: 1px solid rgba(255, 46, 126, 0.3);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .ai-box {
+      background: rgba(9, 9, 11, 0.45);
+      border: 1px solid rgba(204, 255, 0, 0.38);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    :root[data-theme="light"] .ai-box {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Pinterest Sync Banner */
+    .pin-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(230, 0, 35, 0.14), rgba(168, 85, 247, 0.14));
+      border: 1px solid rgba(230, 0, 35, 0.35);
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Profile Header & Stats */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      color: #fff;
+      font-family: "Syne", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 22px rgba(255, 46, 126, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      background: rgba(9, 9, 11, 0.38);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 6px;
+    }
+
+    :root[data-theme="light"] .stats-row {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-num {
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--mute);
+      font-weight: 600;
+    }
+
+    /* Slide-Up Shop Drawer & Modals */
+    .drawer-bg, .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .modal-bg {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .drawer {
+      background: var(--card-solid);
+      border-top: 1px solid var(--line);
+      border-radius: 28px 28px 0 0;
+      padding: 20px 18px calc(26px + env(safe-area-inset-bottom, 0px));
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      overflow-y: auto;
+      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal {
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .shop-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .shop-item-row:last-child {
+      border-bottom: 0;
+    }
+
+    .shop-swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+
+    /* Floating Glassmorphic 4-Tab Bottom Navigation Dock */
+    nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      width: calc(100% - 24px);
+      max-width: 460px;
+      background: var(--dock);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      z-index: 25;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    nav button {
+      background: none;
+      border: 0;
+      color: var(--mute);
+      padding: 6px 4px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    nav button b {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 1px;
+    }
+
+    nav button.on {
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 46, 126, 0.38);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--lime);
+      color: var(--lime-ink);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 60;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="feed-mode">
+  <header>
+    <h1>Slay <i>Fit</i> <span class="badge-in">INDIA</span></h1>
+    <div class="row-wrap" style="gap:6px">
+      <button type="button" class="mood-pill" onclick="A.cycleMood()" title="Tap to switch aesthetic vibe">
+        <span class="mood-dot"></span>
+        <span id="header-mood">#streetwear</span>
+      </button>
+      <button type="button" class="ghost btn-sm" style="padding:6px 10px" onclick="A.theme()" aria-label="Toggle light or dark mode">🌗</button>
+    </div>
+  </header>
+
+  <main id="app" class="feed-container"></main>
+  <div id="overlay-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <nav id="nav" aria-label="Primary Navigation"></nav>
+
+  <script>
+    // --- Helpers & Constants ---
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s || "").replace(/[&<>"]/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+    }[c]));
+
+    const COLORS = {
+      black: "#18181b", white: "#f4f4f5", grey: "#71717a", beige: "#d6c3a1",
+      navy: "#1e3a8a", denim: "#3b6598", brown: "#78350f", red: "#dc2626",
+      green: "#15803d", pink: "#ec4899", yellow: "#eab308", purple: "#7e22ce"
+    };
+
+    const NEUTRAL = ["black", "white", "grey", "beige", "navy", "denim", "brown"];
+    const CATS = { top: "👕", bottom: "👖", shoes: "👟", accessory: "🧢" };
+    const CAT_LABELS = { top: "Top", bottom: "Bottom", shoes: "Shoes", accessory: "Accessory" };
+
+    // Pinterest-Inspired Gen Z Aesthetics
+    const AESTHETICS = ["Streetwear", "Old Money", "Y2K", "Clean Girl / Boy", "Indo-Western", "Grunge"];
+    const AESTHETIC_TAGS = {
+      "Streetwear": "#streetwear",
+      "Old Money": "#oldmoney",
+      "Y2K": "#y2k",
+      "Clean Girl / Boy": "#cleanfit",
+      "Indo-Western": "#desifusion",
+      "Grunge": "#grunge"
+    };
+
+    const AESTHETIC_COMPAT = {
+      "Streetwear": ["Streetwear", "Y2K", "Grunge", "Casual"],
+      "Old Money": ["Old Money", "Clean Girl / Boy", "Classic", "Minimal"],
+      "Y2K": ["Y2K", "Streetwear", "Party"],
+      "Clean Girl / Boy": ["Clean Girl / Boy", "Old Money", "Minimal", "Casual"],
+      "Indo-Western": ["Indo-Western", "Boho", "Party", "Classic"],
+      "Grunge": ["Grunge", "Streetwear", "Y2K"]
+    };
+
+    const STORE_SEARCH_BASE = {
+      Myntra: "https://www.myntra.com/",
+      Ajio: "https://www.ajio.com/search/?text=",
+      Zara: "https://www.zara.com/in/en/search?searchTerm=",
+      Meesho: "https://www.meesho.com/search?q=",
+      Snitch: "https://www.snitch.co.in/search?q=",
+      Zudio: "https://www.google.com/search?q=Zudio+"
+    };
+
+    const PINTEREST_BOARDS = [
+      { id: "b_delhi", name: "Delhi Streetwear Inspo", vibe: "Streetwear", pins: 148 },
+      { id: "b_oldmoney", name: "Old Money Summer", vibe: "Old Money", pins: 94 },
+      { id: "b_desi", name: "Desi Fusion Fits", vibe: "Indo-Western", pins: 112 },
+      { id: "b_y2k", name: "Y2K Cyber & Thrift", vibe: "Y2K", pins: 86 }
+    ];
+
+    // Pre-populated 5 Gen Z Indian Outfits for Instant Reels Feed
+    const DEFAULT_FEED = [
+      {
+        id: "post_101",
+        handle: "@aarav.fits",
+        vibe: "Streetwear",
+        hashtags: ["#streetwear", "#ootd", "#bandra"],
+        caption: "Boxy heavyweight tee + olive parachute cargos for Bandra coffee runs ☕👟",
+        likes: 428,
+        isUserPost: false,
+        ootdImg: "",
+        items: [
+          { name: "Boxy Heavyweight White Tee", cat: "top", color: "white", style: "Streetwear", price: "₹799", store: "Snitch", url: "https://www.snitch.co.in/search?q=white+oversized+tee" },
+          { name: "Olive Parachute Cargo Pants", cat: "bottom", color: "green", style: "Streetwear", price: "₹1,499", store: "Myntra", url: "https://www.myntra.com/cargo-pants" },
+          { name: "Retro High-Top Court Sneakers", cat: "shoes", color: "white", style: "Streetwear", price: "₹2,499", store: "Ajio", url: "https://www.ajio.com/search/?text=white+sneakers" },
+          { name: "Matte Black Crossbody Sling", cat: "accessory", color: "black", style: "Streetwear", price: "₹499", store: "Meesho", url: "https://www.meesho.com/search?q=black+crossbody+bag" }
+        ]
+      },
+      {
+        id: "post_102",
+        handle: "@meera_styles",
+        vibe: "Y2K",
+        hashtags: ["#y2k", "#nightout", "#slayfit"],
+        caption: "Cyber Y2K night-out fit ✨ Metallic crop + low-rise baggy denims & mini shoulder bag.",
+        likes: 615,
+        isUserPost: false,
+        ootdImg: "",
+        items: [
+          { name: "Fuchsia Ruched Halter Crop Top", cat: "top", color: "pink", style: "Y2K", price: "₹890", store: "Zara", url: "https://www.zara.com/in/en/search?searchTerm=halter+top" },
+          { name: "Washed Charcoal Baggy Jeans", cat: "bottom", color: "denim", style: "Y2K", price: "₹1,699", store: "Myntra", url: "https://www.myntra.com/baggy-jeans" },
+          { name: "Chunky Platform Strappy Heels", cat: "shoes", color: "black", style: "Y2K", price: "₹1,399", store: "Ajio", url: "https://www.ajio.com/search/?text=platform+heels" },
+          { name: "Silver Y2K Rimless Sunnies", cat: "accessory", color: "grey", style: "Y2K", price: "₹349", store: "Meesho", url: "https://www.meesho.com/search?q=y2k+sunglasses" }
+        ]
+      },
+      {
+        id: "post_103",
+        handle: "@kabir.starboy",
+        vibe: "Old Money",
+        hashtags: ["#oldmoney", "#cleanfit", "#starboy"],
+        caption: "Quiet luxury linen layering for humid Mumbai evenings. Clean & sharp 🥂",
+        likes: 349,
+        isUserPost: false,
+        ootdImg: "",
+        items: [
+          { name: "Beige Pure Linen Relaxed Shirt", cat: "top", color: "beige", style: "Old Money", price: "₹1,699", store: "Myntra", url: "https://www.myntra.com/beige-linen-shirt" },
+          { name: "Navy Pleated Tailored Trousers", cat: "bottom", color: "navy", style: "Old Money", price: "₹1,599", store: "Snitch", url: "https://www.snitch.co.in/search?q=pleated+trousers" },
+          { name: "Espresso Suede Penny Loafers", cat: "shoes", color: "brown", style: "Old Money", price: "₹2,299", store: "Ajio", url: "https://www.ajio.com/search/?text=brown+loafers" },
+          { name: "Minimalist Silver Tank Watch", cat: "accessory", color: "grey", style: "Old Money", price: "₹1,999", store: "Myntra", url: "https://www.myntra.com/minimalist-watch" }
+        ]
+      },
+      {
+        id: "post_104",
+        handle: "@ananya.desi",
+        vibe: "Indo-Western",
+        hashtags: ["#desifusion", "#festive", "#ootd"],
+        caption: "Festive card party Indo-Western fusion 🪔 Mirror-work short kurti + flared denim + jhumkas!",
+        likes: 812,
+        isUserPost: false,
+        ootdImg: "",
+        items: [
+          { name: "Crimson Mirror-Work Short Kurti", cat: "top", color: "red", style: "Indo-Western", price: "₹649", store: "Meesho", url: "https://www.meesho.com/search?q=mirror+work+short+kurti" },
+          { name: "Vintage Indigo Flared Jeans", cat: "bottom", color: "denim", style: "Indo-Western", price: "₹1,799", store: "Myntra", url: "https://www.myntra.com/flared-jeans" },
+          { name: "Handcrafted Tan Kolhapuri Flats", cat: "shoes", color: "brown", style: "Indo-Western", price: "₹799", store: "Ajio", url: "https://www.ajio.com/search/?text=kolhapuri+flats" },
+          { name: "Oxidised Silver Chandbali Jhumkas", cat: "accessory", color: "grey", style: "Indo-Western", price: "₹299", store: "Meesho", url: "https://www.meesho.com/search?q=oxidised+jhumkas" }
+        ]
+      },
+      {
+        id: "post_105",
+        handle: "@rohan.grunge",
+        vibe: "Grunge",
+        hashtags: ["#grunge", "#thrifting", "#streetwear"],
+        caption: "All-black layered grunge fit on a college budget — every piece under ₹1,500 🔥",
+        likes: 294,
+        isUserPost: false,
+        ootdImg: "",
+        items: [
+          { name: "Washed Oversized Band Graphic Tee", cat: "top", color: "black", style: "Grunge", price: "₹699", store: "Zudio", url: "https://www.google.com/search?q=Zudio+oversized+graphic+tee" },
+          { name: "Distressed Wide-Leg Black Denims", cat: "bottom", color: "black", style: "Grunge", price: "₹1,499", store: "Snitch", url: "https://www.snitch.co.in/search?q=wide+leg+black+jeans" },
+          { name: "Chunky Lug-Sole Chelsea Boots", cat: "shoes", color: "black", style: "Grunge", price: "₹1,999", store: "Myntra", url: "https://www.myntra.com/chelsea-boots" },
+          { name: "Layered Silver Cuban Link Chain", cat: "accessory", color: "grey", style: "Grunge", price: "₹349", store: "Meesho", url: "https://www.meesho.com/search?q=silver+cuban+chain" }
+        ]
+      }
+    ];
+
+    const SAMPLE_CLOSET = [
+      { name: "Boxy White Heavyweight Tee", cat: "top", color: "white", style: "Clean Girl / Boy", price: "₹699", store: "Myntra", url: "https://www.myntra.com/white-oversized-tshirt" },
+      { name: "Washed Black Grunge Hoodie", cat: "top", color: "black", style: "Grunge", price: "₹999", store: "Zudio", url: "https://www.google.com/search?q=Zudio+black+hoodie" },
+      { name: "Beige Relaxed Linen Shirt", cat: "top", color: "beige", style: "Old Money", price: "₹1,599", store: "Myntra", url: "https://www.myntra.com/beige-linen-shirt" },
+      { name: "Pink Y2K Halter Crop Top", cat: "top", color: "pink", style: "Y2K", price: "₹890", store: "Zara", url: "https://www.zara.com/in/en/search?searchTerm=halter+top" },
+      { name: "Crimson Mirror-Work Kurti", cat: "top", color: "red", style: "Indo-Western", price: "₹649", store: "Meesho", url: "https://www.meesho.com/search?q=short+kurti" },
+      { name: "Indigo Baggy Straight Jeans", cat: "bottom", color: "denim", style: "Y2K", price: "₹1,499", store: "Ajio", url: "https://www.ajio.com/search/?text=baggy+jeans" },
+      { name: "Black Parachute Cargos", cat: "bottom", color: "black", style: "Streetwear", price: "₹1,599", store: "Snitch", url: "https://www.snitch.co.in/search?q=black+cargo" },
+      { name: "Navy Pleated Trousers", cat: "bottom", color: "navy", style: "Old Money", price: "₹1,399", store: "Myntra", url: "https://www.myntra.com/navy-trousers" },
+      { name: "Clean White Court Sneakers", cat: "shoes", color: "white", style: "Clean Girl / Boy", price: "₹1,999", store: "Myntra", url: "https://www.myntra.com/white-sneakers" },
+      { name: "Espresso Suede Loafers", cat: "shoes", color: "brown", style: "Old Money", price: "₹2,299", store: "Ajio", url: "https://www.ajio.com/search/?text=suede+loafers" },
+      { name: "Oxidised Silver Chain & Rings", cat: "accessory", color: "grey", style: "Grunge", price: "₹349", store: "Meesho", url: "https://www.meesho.com/search?q=oxidised+silver+chain" },
+      { name: "Black Utility Bucket Hat", cat: "accessory", color: "black", style: "Streetwear", price: "₹499", store: "Zudio", url: "https://www.google.com/search?q=Zudio+bucket+hat" }
+    ];
+
+    // --- Persistent App State ---
+    let S = {
+      tab: "feed",
+      profileSub: "closet",
+      handle: "@you.slays",
+      bioTags: ["#streetwear", "#cleanfit", "#desifusion"],
+      vibe: "Streetwear",
+      items: [],
+      feed: [...DEFAULT_FEED],
+      likedIds: [],
+      wishlist: [],
+      pinterest: {
+        connected: false,
+        username: "",
+        activeBoard: "b_delhi"
+      }
+    };
+
+    // Transient UI State
+    let createdFit = [];
+    let lockedCats = {};
+    let missCats = [];
+    let aiStylistNote = "";
+    let aiBusy = false;
+
+    // Pinterest Pin Recreation State
+    let pinUrlInput = "";
+    let pinInspoImg = "";
+    let pinRecreateResult = null;
+    let pinBusy = false;
+    let showPinModal = false;
+
+    // Share Draft State
+    let shareDraft = {
+      caption: "",
+      vibe: "Streetwear",
+      hashtags: "#streetwear #ootd",
+      ootdImg: "",
+      items: [
+        { name: "", cat: "top", color: "black", style: "Streetwear", price: "", store: "Myntra", url: "" }
+      ]
+    };
+
+    // Closet Add / Filter / Edit State
+    let pendClosetImg = "";
+    let searchQ = "";
+    let filterCat = "all";
+    let editingItem = null;
+    let shopDrawerPost = null;
+
+    // Hydrate from localStorage
+    try {
+      const raw = JSON.parse(localStorage.getItem("slayfit_genz_v3") || "null");
+      if (raw) {
+        if (Array.isArray(raw.items)) S.items = raw.items;
+        if (Array.isArray(raw.feed) && raw.feed.length) S.feed = raw.feed;
+        if (Array.isArray(raw.likedIds)) S.likedIds = raw.likedIds;
+        if (Array.isArray(raw.wishlist)) S.wishlist = raw.wishlist;
+        if (raw.vibe && AESTHETICS.includes(raw.vibe)) S.vibe = raw.vibe;
+        if (raw.handle) S.handle = raw.handle;
+        if (Array.isArray(raw.bioTags)) S.bioTags = raw.bioTags;
+        if (raw.pinterest) S.pinterest = { ...S.pinterest, ...raw.pinterest };
+      }
+      const savedTheme = localStorage.getItem("slayfit-theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+
+    const save = () => {
+      try {
+        localStorage.setItem("slayfit_genz_v3", JSON.stringify({
+          handle: S.handle,
+          bioTags: S.bioTags,
+          vibe: S.vibe,
+          items: S.items,
+          feed: S.feed,
+          likedIds: S.likedIds,
+          wishlist: S.wishlist,
+          pinterest: S.pinterest
+        }));
+      } catch (e) {
+        toast("Storage full! Remove a few large photos to save.");
+      }
+    };
+
+    // --- Toast & Clipboard ---
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text, okMsg = "Copied to clipboard!") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        toast(okMsg);
+      } catch (e) {
+        toast("Unable to copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- URL Helpers ---
+    function resolveShopUrl(item) {
+      const u = (item.url || "").trim();
+      if (u) return /^https?:\/\//i.test(u) ? u : "https://" + u;
+      const store = item.store || "Myntra";
+      const base = STORE_SEARCH_BASE[store] || "https://www.myntra.com/";
+      return base + encodeURIComponent(item.name || "fashion");
+    }
+
+    // --- Gemini API Helper ---
+    async function callGemini(payload) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      let delay = 1000;
+      for (let i = 0; i < 4; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (i === 3) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // --- UI Helpers ---
+    const chips = (list, cur, fn) =>
+      `<div class="chips">${list.map(([v, l]) =>
+        `<button type="button" class="chip ${v === cur ? "on" : ""}" onclick="A.${fn}('${v}')">${l}</button>`
+      ).join("")}</div>`;
+
+    const sel = (id, arr, val = "", map = null, onch = "") =>
+      `<select id="${id}" aria-label="${id}" ${onch ? `onchange="${onch}"` : ""}>${arr.map(o =>
+        `<option value="${o}" ${o === val ? "selected" : ""}>${map ? map[o] : o}</option>`
+      ).join("")}</select>`;
+
+    const tile = (i, opts = {}) => {
+      const link = resolveShopUrl(i);
+      return `
+      <div class="it">
+        ${opts.closetControls ? `
+          <div class="it-actions">
+            <button type="button" class="icon-btn" onclick="A.openEdit(${i.id})" title="Edit item">✏️</button>
+            <button type="button" class="icon-btn" onclick="A.delCloset(${i.id})" title="Delete item">×</button>
+          </div>
+        ` : ""}
+        ${opts.lockable ? `
+          <button type="button" class="lock-btn ${lockedCats[i.cat] ? "locked" : ""}" onclick="A.toggleLock('${i.cat}')">
+            ${lockedCats[i.cat] ? "🔒 Locked" : "🔓 Lock"}
+          </button>
+        ` : ""}
+        <div class="sw" style="background-color:${COLORS[i.color] || "#1e1e24"};${i.img ? `background-image:url(${i.img})` : ""}">
+          ${i.img ? "" : (CATS[i.cat] || "👕")}
+        </div>
+        <div class="t">
+          <div>
+            <strong>${esc(i.name)}</strong>
+            <small>${esc(i.color)} · ${esc(i.style)}${i.price ? ` · ${esc(i.price)}` : ""}</small>
+          </div>
+          ${(i.url || i.store) ? `<a class="link-pill" href="${esc(link)}" target="_blank" rel="noopener">🛍️ ${esc(i.store || "Shop")} ↗</a>` : ""}
+        </div>
+      </div>`;
+    };
+
+    // --- Pinterest Trend Engine Outfit Generator ---
+    const harmony = (a, b) => (NEUTRAL.includes(a) || NEUTRAL.includes(b)) ? 2 : (a === b ? 1 : 0);
+
+    function generateOutfit() {
+      const byCat = c => S.items.filter(i => i.cat === c);
+      const compatStyles = AESTHETIC_COMPAT[S.vibe] || [S.vibe];
+      const syncedBoard = S.pinterest.connected
+        ? PINTEREST_BOARDS.find(b => b.id === S.pinterest.activeBoard)
+        : null;
+
+      const pick = (cat, baseItem) => {
+        if (lockedCats[cat]) {
+          const existing = createdFit.find(x => x.cat === cat);
+          if (existing) return existing;
+        }
+        const pool = byCat(cat);
+        if (!pool.length) return null;
+        return pool.map(item => {
+          let score = Math.random() * 1.6;
+          if (item.style === S.vibe) score += 3.5;
+          else if (compatStyles.includes(item.style)) score += 2.0;
+          if (syncedBoard && item.style === syncedBoard.vibe) score += 1.5;
+          if (baseItem) {
+            score += harmony(item.color, baseItem.color) * 2.1;
+            if (item.style === baseItem.style) score += 1.2;
+          }
+          return [item, score];
+        }).sort((a, b) => b[1] - a[1])[0][0];
+      };
+
+      const top = pick("top", null);
+      const bottom = pick("bottom", top);
+      const shoes = pick("shoes", bottom || top);
+      const acc = pick("accessory", top);
+
+      createdFit = [top, bottom, shoes, acc].filter(Boolean);
+      missCats = ["top", "bottom", "shoes"].filter(c => !byCat(c).length);
+      aiStylistNote = "";
+    }
+
+    // --- Views ---
+    const VIEWS = {
+      // 1. REELS-STYLE OUTFIT DISCOVERY FEED
+      feed() {
+        return `
+        <div class="reels-viewport" id="reels-feed">
+          ${S.feed.map(post => {
+            const isLiked = S.likedIds.includes(post.id);
+            const isSaved = S.wishlist.some(w => w.id === post.id);
+            const countClass = `count-${Math.min(post.items.length, 4)}`;
+            const tags = Array.isArray(post.hashtags) && post.hashtags.length
+              ? post.hashtags
+              : [AESTHETIC_TAGS[post.vibe] || "#ootd", "#slayfit"];
+
+            return `
+            <article class="reel-card" id="reel-${esc(post.id)}" ondblclick="A.doubleTapLike('${esc(post.id)}', this)">
+              <div class="reel-visual">
+                ${post.ootdImg ? `
+                  <img class="reel-photo" src="${post.ootdImg}" alt="${esc(post.caption)}">
+                ` : `
+                  <div class="reel-collage ${countClass}">
+                    ${post.items.slice(0, 4).map(piece => `
+                      <div class="reel-piece" style="background-color:${COLORS[piece.color] || "#1e1e24"};${piece.img ? `background-image:url(${piece.img})` : ""}">
+                        ${piece.img ? "" : `<span class="reel-piece-emoji">${CATS[piece.cat] || "👕"}</span>`}
+                        <span class="reel-piece-tag">${esc(piece.name)}${piece.price ? ` · ${esc(piece.price)}` : ""}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+                <div class="reel-gradient"></div>
+              </div>
+
+              <div class="reel-top-bar">
+                <span class="reel-pill">🔥 For You</span>
+                <span class="reel-pill-lime">${esc(post.vibe || "Streetwear")}</span>
+              </div>
+
+              <div class="reel-bottom-info">
+                <div class="reel-creator">
+                  <div class="avatar">${esc((post.handle || "@u").replace("@", "").slice(0, 2).toUpperCase())}</div>
+                  <span class="reel-handle">${esc(post.handle)}</span>
+                </div>
+                <div class="reel-hashtags">
+                  ${tags.map(t => `<span class="hash-tag">${esc(t.startsWith("#") ? t : "#" + t)}</span>`).join("")}
+                </div>
+                <p class="reel-caption">${esc(post.caption)}</p>
+                <button type="button" class="shop-pill-btn" onclick="A.openShopDrawer('${esc(post.id)}')">
+                  🛍️ Shop the Look (${post.items.length})
+                </button>
+              </div>
+
+              <div class="reel-actions">
+                <button type="button" class="fab-item ${isLiked ? "liked" : ""}" onclick="A.toggleLike('${esc(post.id)}')" aria-label="Like outfit">
+                  <span class="fab-circle">${isLiked ? "❤️" : "🤍"}</span>
+                  <span class="fab-label">${post.likes}</span>
+                </button>
+
+                <button type="button" class="fab-item ${isSaved ? "saved" : ""}" onclick="A.toggleWishlist('${esc(post.id)}')" aria-label="Save to Wishlist">
+                  <span class="fab-circle">${isSaved ? "🔖" : "📑"}</span>
+                  <span class="fab-label">${isSaved ? "Saved" : "Wishlist"}</span>
+                </button>
+
+                <button type="button" class="fab-item" onclick="A.openShopDrawer('${esc(post.id)}')" aria-label="Shop items in outfit">
+                  <span class="fab-circle">🛍️<span class="fab-badge">${post.items.length}</span></span>
+                  <span class="fab-label">Shop</span>
+                </button>
+
+                <button type="button" class="fab-item" onclick="A.shareFeedPost('${esc(post.id)}')" aria-label="Share outfit">
+                  <span class="fab-circle">📤</span>
+                  <span class="fab-label">Share</span>
+                </button>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>`;
+      },
+
+      // 2. PINTEREST-INSPIRED AI OUTFIT CREATOR
+      create() {
+        const hasCloset = S.items.length > 0;
+        const activeBoardObj = PINTEREST_BOARDS.find(b => b.id === S.pinterest.activeBoard) || PINTEREST_BOARDS[0];
+
+        return `
+        <!-- Pinterest Board Sync Bar -->
+        <div class="pin-banner">
+          <div style="min-width:0">
+            <div style="font-weight:800;font-size:0.88rem;display:flex;align-items:center;gap:6px">
+              <span>📌 Pinterest Trend Engine</span>
+              ${S.pinterest.connected ? `<span class="badge-in">SYNCED</span>` : ""}
+            </div>
+            <div style="font-size:0.78rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+              ${S.pinterest.connected
+                ? `@${esc(S.pinterest.username)} · Board: <b>${esc(activeBoardObj.name)}</b> (${activeBoardObj.pins} pins)`
+                : "Connect your Pinterest boards to train AI on your saved aesthetics"}
+            </div>
+          </div>
+          <button type="button" class="btn-pin" onclick="A.openPinterestModal()">
+            ${S.pinterest.connected ? "⚙️ Boards" : "📌 Connect Pinterest"}
+          </button>
+        </div>
+
+        <!-- Aesthetic / Vibe Selector -->
+        <section class="card card-glow">
+          <h2>AI Vibe Stylist</h2>
+          <p>Pick a Pinterest-trending aesthetic. AI pairs pieces from your closet using color harmony & layering.</p>
+          ${chips(AESTHETICS.map(a => [a, `${a}`]), S.vibe, "setVibe")}
+          ${hasCloset ? `
+            <button type="button" class="btn" onclick="A.genOutfit()">✨ Generate ${esc(S.vibe)} Fit</button>
+          ` : `
+            <div class="note">Your closet is empty! Load a starter Indian Gen Z wardrobe or add your clothes first.</div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-sm" onclick="A.loadSampleCloset(true)">✨ Load Sample Wardrobe & Style</button>
+              <button type="button" class="ghost btn-sm" onclick="A.goProfileCloset()">+ Add Own Items</button>
+            </div>
+          `}
+        </section>
+
+        ${missCats.length && hasCloset ? `
+          <div class="note">Closet tip: Add a <b>${missCats.join(", ")}</b> in Profile → My Closet for full head-to-toe looks.</div>
+        ` : ""}
+
+        ${createdFit.length ? `
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <h3 class="display-font" style="margin:0">${esc(S.vibe)} Editorial Fit</h3>
+                <small style="color:var(--mute)">${AESTHETIC_TAGS[S.vibe] || "#ootd"} · Lock favorites & shuffle</small>
+              </div>
+              <button type="button" class="ghost btn-sm" onclick="A.genOutfit()">🔄 Shuffle</button>
+            </div>
+
+            <div class="fit">
+              ${createdFit.map(i => tile(i, { lockable: true })).join("")}
+            </div>
+
+            <div class="row-wrap">
+              <button type="button" class="btn btn-sm" onclick="A.sendToShare()">➕ Share to Feed</button>
+              <button type="button" class="ghost btn-sm" onclick="A.saveCreatedToWishlist()">🔖 Save to Wishlist</button>
+              <button type="button" class="btn-lime" onclick="A.getAiStylistTips()" ${aiBusy ? "disabled" : ""}>
+                ${aiBusy ? '<span class="spinner"></span> Styling...' : "✨ AI Styling Breakdown"}
+              </button>
+            </div>
+
+            ${aiStylistNote ? `
+              <div class="ai-box">
+                <strong style="color:var(--lime)">✨ Slay Fit AI Stylist:</strong><br>${esc(aiStylistNote)}
+              </div>
+            ` : ""}
+          </section>
+        ` : ""}
+
+        <!-- Recreate a Pinterest Look -->
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <h2>📌 Recreate a Pinterest Look</h2>
+            <span class="badge-in">AI MATCH</span>
+          </div>
+          <p>Paste a Pinterest Pin URL (or vibe description) or upload an inspo screenshot. AI matches the closest pieces from your closet & finds missing items.</p>
+
+          <input id="pin-url" value="${esc(pinUrlInput)}" oninput="pinUrlInput=this.value" placeholder="Paste Pinterest Pin URL (pin.it / pinterest.com) or describe inspo...">
+
+          <div class="row-wrap" style="margin-bottom:12px">
+            <label class="file">
+              📸 ${pinInspoImg ? "Change Inspo Screenshot" : "Upload Pinterest Screenshot"}
+              <input type="file" accept="image/*" onchange="A.uploadPinInspo(this)" hidden>
+            </label>
+            ${pinInspoImg ? `<button type="button" class="ghost btn-sm" onclick="pinInspoImg='';render()">Clear Image</button>` : ""}
+          </div>
+
+          ${pinInspoImg ? `
+            <div style="margin-bottom:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line);max-height:190px">
+              <img src="${pinInspoImg}" alt="Pinterest inspo preview" style="width:100%;height:190px;object-fit:cover;display:block">
+            </div>
+          ` : ""}
+
+          <button type="button" class="btn-pin" style="width:100%;padding:12px" onclick="A.recreatePinterestLook()" ${pinBusy ? "disabled" : ""}>
+            ${pinBusy ? '<span class="spinner"></span> Decoding Pinterest Aesthetic...' : "✨ Match With My Closet"}
+          </button>
+
+          ${pinRecreateResult ? `
+            <div class="ai-box" style="margin-top:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <strong style="color:var(--lime)">Detected Vibe: ${esc(pinRecreateResult.detectedVibe)}</strong>
+                <span style="font-size:0.76rem;color:var(--mute)">${pinRecreateResult.matchedItems.length} Closet Matches</span>
+              </div>
+              <p style="font-size:0.86rem;margin-bottom:10px;color:var(--ink)">${esc(pinRecreateResult.summary)}</p>
+
+              ${pinRecreateResult.matchedItems.length ? `
+                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--mute);margin-bottom:6px">From Your Closet:</div>
+                <div class="fit">
+                  ${pinRecreateResult.matchedItems.map(i => tile(i)).join("")}
+                </div>
+              ` : `<p style="font-size:0.84rem">No direct matches in closet yet — check missing pieces below!</p>`}
+
+              ${pinRecreateResult.missingSuggestions.length ? `
+                <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--acc);margin:10px 0 6px">Complete the Pin Look (Shop Missing):</div>
+                ${pinRecreateResult.missingSuggestions.map(ms => `
+                  <div class="shop-item-row" style="padding:8px 0">
+                    <div>
+                      <div style="font-weight:700;font-size:0.88rem">${CATS[ms.cat] || "✨"} ${esc(ms.name)}</div>
+                      <small style="color:var(--mute)">${esc(ms.price || "₹799 – ₹1,499")} · ${esc(ms.store || "Myntra")}</small>
+                    </div>
+                    <a class="link-pill" style="margin-top:0" href="${esc(resolveShopUrl(ms))}" target="_blank" rel="noopener">Shop ↗</a>
+                  </div>
+                `).join("")}
+              ` : ""}
+
+              ${pinRecreateResult.matchedItems.length ? `
+                <button type="button" class="btn btn-sm" style="margin-top:10px" onclick="A.usePinMatchAsOutfit()">Use This Recreated Fit</button>
+              ` : ""}
+            </div>
+          ` : ""}
+        </section>`;
+      },
+
+      // 3. SHARE / PUBLISH TO FEED SCREEN
+      share() {
+        return `
+        <section class="card">
+          <h2>Post to Reels Feed</h2>
+          <p>Drop your fit check or OOTD photo with clickable Myntra, Ajio, Zara & Meesho product links.</p>
+
+          <label style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:4px">Caption</label>
+          <textarea id="sh-cap" placeholder="Write a Gen Z caption... (e.g. Thrift + Zara layering under ₹2k 🔥)" oninput="shareDraft.caption=this.value">${esc(shareDraft.caption)}</textarea>
+
+          <div class="row">
+            <div style="flex:1">
+              <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:4px">Aesthetic Vibe</label>
+              ${sel("sh-vibe", AESTHETICS, shareDraft.vibe, null, "shareDraft.vibe=this.value")}
+            </div>
+            <div style="flex:1">
+              <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:4px">Editorial Tags</label>
+              <input id="sh-tags" value="${esc(shareDraft.hashtags)}" placeholder="#ootd #streetwear" oninput="shareDraft.hashtags=this.value">
+            </div>
+          </div>
+
+          <div class="row-wrap" style="margin:4px 0 14px">
+            <label class="file">
+              📸 ${shareDraft.ootdImg ? "Change OOTD Photo" : "Upload OOTD Photo (Optional)"}
+              <input type="file" accept="image/*" onchange="A.uploadOotd(this)" hidden>
+            </label>
+            ${shareDraft.ootdImg ? `
+              <button type="button" class="ghost btn-sm" onclick="shareDraft.ootdImg='';render()">Remove Photo</button>
+            ` : ""}
+          </div>
+
+          ${shareDraft.ootdImg ? `
+            <div style="margin-bottom:14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);max-height:220px">
+              <img src="${shareDraft.ootdImg}" alt="OOTD preview" style="width:100%;height:220px;object-fit:cover;display:block">
+            </div>
+          ` : ""}
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 style="margin:0">Outfit Pieces & Shop Links</h3>
+            <button type="button" class="ghost btn-sm" onclick="A.addDraftItem()">+ Add Piece</button>
+          </div>
+
+          ${shareDraft.items.map((it, idx) => `
+            <div style="background:rgba(9,9,11,0.35);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <strong style="font-size:0.82rem;color:var(--lime)">PIECE #${idx + 1}</strong>
+                ${shareDraft.items.length > 1 ? `<button type="button" class="icon-btn" onclick="A.removeDraftItem(${idx})">×</button>` : ""}
+              </div>
+              <input value="${esc(it.name)}" placeholder="Item name (e.g. Oversized Parachute Cargos)" oninput="shareDraft.items[${idx}].name=this.value">
+              <div class="row">
+                <select onchange="shareDraft.items[${idx}].cat=this.value">
+                  ${Object.keys(CATS).map(c => `<option value="${c}" ${it.cat === c ? "selected" : ""}>${CAT_LABELS[c]}</option>`).join("")}
+                </select>
+                <select onchange="shareDraft.items[${idx}].color=this.value">
+                  ${Object.keys(COLORS).map(col => `<option value="${col}" ${it.color === col ? "selected" : ""}>${col}</option>`).join("")}
+                </select>
+                <select onchange="shareDraft.items[${idx}].store=this.value">
+                  ${Object.keys(STORE_SEARCH_BASE).map(st => `<option value="${st}" ${it.store === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </div>
+              <div class="row">
+                <input style="flex:1" value="${esc(it.price || "")}" placeholder="Price (e.g. ₹1,299)" oninput="shareDraft.items[${idx}].price=this.value">
+                <input style="flex:2" type="url" value="${esc(it.url || "")}" placeholder="Product URL (optional)" oninput="shareDraft.items[${idx}].url=this.value">
+              </div>
+            </div>
+          `).join("")}
+
+          <button type="button" class="btn" onclick="A.publishToFeed()">🚀 Publish Live to Feed</button>
+        </section>`;
+      },
+
+      // 4. UNIFIED PROFILE HUB (My Closet, Wishlist / Saved, My Posts)
+      profile() {
+        const myPosts = S.feed.filter(p => p.isUserPost);
+        const totalLikesReceived = myPosts.reduce((sum, p) => sum + (p.likes || 0), 0);
+        const activeBoardObj = PINTEREST_BOARDS.find(b => b.id === S.pinterest.activeBoard) || PINTEREST_BOARDS[0];
+
+        return `
+        <section class="card">
+          <div class="profile-hero">
+            <div class="profile-avatar">SF</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <h2 style="margin:0">${esc(S.handle)}</h2>
+                ${S.pinterest.connected ? `<span class="badge-in">📌 ${esc(activeBoardObj.name)}</span>` : ""}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px">
+                ${S.bioTags.map(t => `<span class="hash-tag">${esc(t)}</span>`).join("")}
+              </div>
+              <button type="button" class="btn-pin" style="padding:5px 12px;font-size:0.76rem" onclick="A.openPinterestModal()">
+                ${S.pinterest.connected ? "📌 Manage Pinterest Sync" : "📌 Connect Pinterest"}
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div><span class="stat-num">${myPosts.length}</span><span class="stat-lbl">Posts</span></div>
+            <div><span class="stat-num">${totalLikesReceived}</span><span class="stat-lbl">Likes</span></div>
+            <div><span class="stat-num">${S.items.length}</span><span class="stat-lbl">Closet</span></div>
+            <div><span class="stat-num">${S.wishlist.length}</span><span class="stat-lbl">Wishlist</span></div>
+          </div>
+        </section>
+
+        ${chips([
+          ["closet", `👗 My Closet (${S.items.length})`],
+          ["wishlist", `🔖 Wishlist (${S.wishlist.length})`],
+          ["posts", `📸 My Posts (${myPosts.length})`]
+        ], S.profileSub, "setProfileSub")}
+
+        ${S.profileSub === "closet" ? this.profileCloset() : ""}
+        ${S.profileSub === "wishlist" ? this.profileWishlist() : ""}
+        ${S.profileSub === "posts" ? this.profilePosts(myPosts) : ""}`;
+      },
+
+      profileCloset() {
+        const total = S.items.length;
+        const filtered = S.items.filter(i => {
+          const okCat = filterCat === "all" || i.cat === filterCat;
+          const q = searchQ.toLowerCase();
+          const okQ = !q || i.name.toLowerCase().includes(q) || i.color.toLowerCase().includes(q) || i.style.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        const catFilters = [["all", `All (${total})`], ...Object.keys(CATS).map(k => [k, `${CATS[k]} ${CAT_LABELS[k]}`])];
+
+        return `
+        <section class="card">
+          <h3>Add to Your Closet</h3>
+          <p>Catalog pieces with photos, vibes & shopping links so the AI Stylist can build outfits.</p>
+          <input id="cl-name" placeholder="Item name (e.g. Black Parachute Cargos)" maxlength="50">
+          <div class="row">
+            ${sel("cl-cat", Object.keys(CATS), "top", CAT_LABELS)}
+            ${sel("cl-col", Object.keys(COLORS), "black")}
+            ${sel("cl-sty", AESTHETICS, "Streetwear")}
+          </div>
+          <div class="row">
+            <input style="flex:1" id="cl-price" placeholder="Price (e.g. ₹1,299)">
+            <select style="flex:1" id="cl-store">
+              ${Object.keys(STORE_SEARCH_BASE).map(st => `<option value="${st}">${st}</option>`).join("")}
+            </select>
+          </div>
+          <input id="cl-url" type="url" placeholder="Shopping URL (optional, e.g. myntra.com/...)">
+
+          <div class="row-wrap" style="margin-bottom:12px">
+            <label class="file">
+              📷 ${pendClosetImg ? "Change Photo" : "Upload Photo"}
+              <input type="file" accept="image/*" onchange="A.uploadClosetPhoto(this, 'add')" hidden>
+            </label>
+            ${pendClosetImg ? `
+              <button type="button" class="btn-lime" onclick="A.aiAutoTagCloset()" ${aiBusy ? "disabled" : ""}>
+                ${aiBusy ? '<span class="spinner"></span> Analyzing...' : "✨ AI Auto-Fill Tags"}
+              </button>
+            ` : ""}
+          </div>
+
+          <button type="button" class="btn" onclick="A.addClosetItem()">+ Save to Closet</button>
+        </section>
+
+        ${total ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3>Wardrobe Pieces (${filtered.length})</h3>
+            <button type="button" class="ghost btn-sm" onclick="A.loadSampleCloset(false)">+ Sample Indian Wardrobe</button>
+          </div>
+          <input type="search" value="${esc(searchQ)}" oninput="A.searchCloset(this.value)" placeholder="🔍 Search closet by item, color, or vibe...">
+          ${chips(catFilters, filterCat, "filterCloset")}
+          ${filtered.length ? `
+            <div class="grid">
+              ${filtered.map(i => tile(i, { closetControls: true })).join("")}
+            </div>
+          ` : `<p>No matching pieces found.</p>`}
+        ` : `
+          <div class="card">
+            <p>Your digital closet is empty. Add your own items above or load our curated Indian Gen Z starter wardrobe.</p>
+            <button type="button" class="btn btn-sm" onclick="A.loadSampleCloset(false)">✨ Load Sample Indian Wardrobe</button>
+          </div>
+        `}`;
+      },
+
+      profileWishlist() {
+        if (!S.wishlist.length) {
+          return `
+          <div class="card">
+            <h3>Your Outfit Wishlist is Empty</h3>
+            <p>Tap the <b>Wishlist</b> bookmark button on any outfit in the Reels Feed to save the entire fit and its shopping links here.</p>
+            <button type="button" class="btn btn-sm" onclick="A.go('feed')">🎬 Explore Reels Feed</button>
+          </div>`;
+        }
+
+        return S.wishlist.map(w => `
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <h3 style="margin:0">${esc(w.handle)}</h3>
+                  <span class="badge-in">${esc(w.vibe || w.occ || "Saved")}</span>
+                </div>
+                <p style="margin:4px 0 8px;font-size:0.86rem">${esc(w.caption)}</p>
+              </div>
+              <button type="button" class="icon-btn" onclick="A.removeWishlist('${esc(w.id)}')" title="Remove from wishlist">×</button>
+            </div>
+            <div class="fit">
+              ${w.items.map(i => tile(i)).join("")}
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-sm" onclick="A.openShopDrawer('${esc(w.id)}', true)">🛍️ Shop All Pieces</button>
+            </div>
+          </section>
+        `).join("");
+      },
+
+      profilePosts(myPosts) {
+        if (!myPosts.length) {
+          return `
+          <div class="card">
+            <h3>No Shared Fits Yet</h3>
+            <p>Generate a fit in <b>Create</b> or upload an OOTD in <b>Share</b> to publish to the community feed.</p>
+            <button type="button" class="btn btn-sm" onclick="A.go('share')">➕ Share Your First Fit</button>
+          </div>`;
+        }
+
+        return myPosts.map(p => `
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span class="badge-in">${esc(p.vibe || "Streetwear")}</span>
+              <span style="font-size:0.84rem;font-weight:800;color:var(--acc)">❤️ ${p.likes} Likes</span>
+            </div>
+            <p style="color:var(--ink);font-weight:600;margin-bottom:8px">${esc(p.caption)}</p>
+            ${p.ootdImg ? `<img src="${p.ootdImg}" style="width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-bottom:8px" alt="My post">` : ""}
+            <div class="fit">
+              ${p.items.map(i => tile(i)).join("")}
+            </div>
+          </section>
+        `).join("");
+      }
+    };
+
+    // --- Overlays: Shop Drawer, Pinterest Sync Modal & Edit Modal ---
+    function renderOverlays() {
+      const root = $("#overlay-root");
+
+      // 1. Shop the Look Bottom Sheet
+      if (shopDrawerPost) {
+        const post = shopDrawerPost;
+        root.innerHTML = `
+        <div class="drawer-bg" onclick="if(event.target===this)A.closeOverlays()">
+          <div class="drawer">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div>
+                <span class="badge-in">SHOP THE LOOK</span>
+                <h2 style="margin-top:4px">${esc(post.handle)}’s ${esc(post.vibe || "Fit")}</h2>
+              </div>
+              <button type="button" class="icon-btn" onclick="A.closeOverlays()" aria-label="Close drawer">×</button>
+            </div>
+            <p style="font-size:0.86rem;margin-bottom:10px">Tap any piece below to buy directly on Indian fashion stores.</p>
+
+            <div>
+              ${post.items.map(item => {
+                const buyUrl = resolveShopUrl(item);
+                const storeLabel = item.store || "Myntra";
+                return `
+                <div class="shop-item-row">
+                  <div class="shop-swatch" style="background-color:${COLORS[item.color] || "#1e1e24"};${item.img ? `background-image:url(${item.img})` : ""}">
+                    ${item.img ? "" : (CATS[item.cat] || "👕")}
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</div>
+                    <div style="font-size:0.78rem;color:var(--mute)">
+                      ${esc(CAT_LABELS[item.cat] || item.cat)} · ${esc(item.color)}${item.price ? ` · <strong style="color:var(--lime)">${esc(item.price)}</strong>` : ""}
+                    </div>
+                  </div>
+                  <a class="btn btn-sm" style="text-decoration:none;white-space:nowrap" href="${esc(buyUrl)}" target="_blank" rel="noopener">
+                    Buy on ${esc(storeLabel)} ↗
+                  </a>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      // 2. Pinterest Board Sync Modal
+      if (showPinModal) {
+        root.innerHTML = `
+        <div class="modal-bg" onclick="if(event.target===this)A.closeOverlays()">
+          <div class="modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div>
+                <span class="badge-in">PINTEREST SYNC</span>
+                <h2 style="margin-top:4px">Connect Pinterest Boards</h2>
+              </div>
+              <button type="button" class="icon-btn" onclick="A.closeOverlays()">×</button>
+            </div>
+            <p style="font-size:0.86rem">Link your Pinterest handle and pick an inspiration board so Slay Fit AI prioritizes matching silhouettes & aesthetics from your closet.</p>
+
+            <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:4px">Pinterest Username</label>
+            <input id="pin-user" value="${esc(S.pinterest.username || "slayfit_india")}" placeholder="e.g. aarav_pins">
+
+            <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:6px">Select Board to Sync</label>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+              ${PINTEREST_BOARDS.map(b => `
+                <button type="button"
+                  style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:16px;border:1px solid ${S.pinterest.activeBoard === b.id ? "var(--acc)" : "var(--line)"};background:${S.pinterest.activeBoard === b.id ? "var(--soft)" : "var(--card-elev)"};color:var(--ink);text-align:left"
+                  onclick="S.pinterest.activeBoard='${b.id}';renderOverlays()">
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem">📌 ${esc(b.name)}</div>
+                    <small style="color:var(--mute)">Vibe: ${esc(b.vibe)} · ${b.pins} saved pins</small>
+                  </div>
+                  <span style="font-weight:800;color:var(--lime)">${S.pinterest.activeBoard === b.id ? "✓ Active" : "Select"}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="row">
+              ${S.pinterest.connected ? `<button type="button" class="ghost" style="flex:1" onclick="A.disconnectPinterest()">Disconnect</button>` : ""}
+              <button type="button" class="btn-pin" style="flex:2;padding:12px" onclick="A.confirmPinterestSync()">📌 Sync Selected Board</button>
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      // 3. Edit Wardrobe Item Modal
+      if (editingItem) {
+        const it = editingItem;
+        root.innerHTML = `
+        <div class="modal-bg" onclick="if(event.target===this)A.closeOverlays()">
+          <div class="modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h2>Edit Wardrobe Piece</h2>
+              <button type="button" class="icon-btn" onclick="A.closeOverlays()">×</button>
+            </div>
+            <input id="ed-name" value="${esc(it.name)}" placeholder="Item name">
+            <div class="row">
+              ${sel("ed-cat", Object.keys(CATS), it.cat, CAT_LABELS)}
+              ${sel("ed-col", Object.keys(COLORS), it.color)}
+              ${sel("ed-sty", AESTHETICS, it.style)}
+            </div>
+            <div class="row">
+              <input style="flex:1" id="ed-price" value="${esc(it.price || "")}" placeholder="Price (e.g. ₹1,299)">
+              <select style="flex:1" id="ed-store">
+                ${Object.keys(STORE_SEARCH_BASE).map(st => `<option value="${st}" ${(it.store || "Myntra") === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+            <input id="ed-url" type="url" value="${esc(it.url || "")}" placeholder="Product URL (optional)">
+            <div class="row-wrap" style="margin-bottom:12px">
+              <label class="file">
+                📷 ${it.img ? "Change Photo" : "Add Photo"}
+                <input type="file" accept="image/*" onchange="A.uploadClosetPhoto(this, 'edit')" hidden>
+              </label>
+              ${it.img ? `<button type="button" class="ghost btn-sm" onclick="editingItem.img='';renderOverlays()">Remove Photo</button>` : ""}
+            </div>
+            <div class="row">
+              <button type="button" class="ghost" style="flex:1" onclick="A.closeOverlays()">Cancel</button>
+              <button type="button" class="btn" style="flex:2" onclick="A.saveEdit()">Save Changes</button>
+            </div>
+          </div>
+        </div>`;
+        return;
+      }
+
+      root.innerHTML = "";
+    }
+
+    // --- Main Render & Floating 4-Tab Dock ---
+    const NAV_TABS = [
+      ["feed", "🎬", "Feed"],
+      ["create", "✨", "Create"],
+      ["share", "➕", "Share"],
+      ["profile", "👤", "Profile"]
+    ];
+
+    function render() {
+      const isFeed = S.tab === "feed";
+      document.body.classList.toggle("feed-mode", isFeed);
+      const app = $("#app");
+      app.className = isFeed ? "feed-container" : "";
+      app.innerHTML = VIEWS[S.tab]();
+
+      const moodEl = $("#header-mood");
+      if (moodEl) moodEl.textContent = AESTHETIC_TAGS[S.vibe] || "#streetwear";
+
+      $("#nav").innerHTML = NAV_TABS.map(([id, icon, label]) =>
+        `<button type="button" class="${S.tab === id ? "on" : ""}" onclick="A.go('${id}')"><b>${icon}</b>${label}</button>`
+      ).join("");
+
+      renderOverlays();
+    }
+
+    // --- Actions Controller ---
+    const A = {
+      go(tab) {
+        S.tab = tab;
+        render();
+        if (tab !== "feed") window.scrollTo(0, 0);
+      },
+
+      goProfileCloset() {
+        S.tab = "profile";
+        S.profileSub = "closet";
+        render();
+      },
+
+      setProfileSub(sub) {
+        S.profileSub = sub;
+        render();
+      },
+
+      setVibe(v) {
+        S.vibe = v;
+        save();
+        render();
+      },
+
+      cycleMood() {
+        const idx = AESTHETICS.indexOf(S.vibe);
+        S.vibe = AESTHETICS[(idx + 1) % AESTHETICS.length];
+        save();
+        render();
+        toast(`Aesthetic mood: ${S.vibe} (${AESTHETIC_TAGS[S.vibe]})`);
+      },
+
+      // Feed Interactions
+      doubleTapLike(postId, cardEl) {
+        if (!S.likedIds.includes(postId)) {
+          this.toggleLike(postId);
+        }
+        const el = document.getElementById("reel-" + postId) || cardEl;
+        if (el) {
+          const burst = document.createElement("div");
+          burst.className = "heart-burst";
+          burst.textContent = "❤️";
+          el.appendChild(burst);
+          setTimeout(() => burst.remove(), 800);
+        }
+      },
+
+      toggleLike(postId) {
+        const post = S.feed.find(p => p.id === postId);
+        if (!post) return;
+        const idx = S.likedIds.indexOf(postId);
+        if (idx === -1) {
+          S.likedIds.push(postId);
+          post.likes = (post.likes || 0) + 1;
+        } else {
+          S.likedIds.splice(idx, 1);
+          post.likes = Math.max(0, (post.likes || 1) - 1);
+        }
+        save();
+        render();
+      },
+
+      toggleWishlist(postId) {
+        const post = S.feed.find(p => p.id === postId);
+        if (!post) return;
+        const existsIdx = S.wishlist.findIndex(w => w.id === postId);
+        if (existsIdx === -1) {
+          S.wishlist.unshift(JSON.parse(JSON.stringify(post)));
+          toast("🔖 Saved to Profile → Wishlist!");
+        } else {
+          S.wishlist.splice(existsIdx, 1);
+          toast("Removed from Wishlist.");
+        }
+        save();
+        render();
+      },
+
+      removeWishlist(postId) {
+        S.wishlist = S.wishlist.filter(w => w.id !== postId);
+        save();
+        render();
+        toast("Removed from Wishlist.");
+      },
+
+      openShopDrawer(postId, fromWishlist = false) {
+        const source = fromWishlist ? S.wishlist : S.feed;
+        const post = source.find(p => p.id === postId) || S.feed.find(p => p.id === postId);
+        if (!post) return;
+        shopDrawerPost = post;
+        renderOverlays();
+      },
+
+      closeOverlays() {
+        shopDrawerPost = null;
+        editingItem = null;
+        showPinModal = false;
+        renderOverlays();
+      },
+
+      async shareFeedPost(postId) {
+        const post = S.feed.find(p => p.id === postId);
+        if (!post) return;
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = `${baseUrl}#post=${encodeURIComponent(post.id)}`;
+        const summary = `${post.handle}'s ${post.vibe || "Slay Fit"} look: "${post.caption}"\n` +
+          post.items.map(i => `• ${i.name} (${i.store || "Shop"}): ${resolveShopUrl(i)}`).join("\n") +
+          `\n\n${shareUrl}`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: `Slay Fit by ${post.handle}`, text: summary, url: shareUrl });
+            return;
+          } catch (e) {
+            if (e.name === "AbortError") return;
+          }
+        }
+        copyText(summary, "📤 Outfit link & shop list copied!");
+      },
+
+      // Pinterest Sync Modal Actions
+      openPinterestModal() {
+        showPinModal = true;
+        renderOverlays();
+      },
+
+      confirmPinterestSync() {
+        const uname = ($("#pin-user")?.value || "").trim().replace(/^@/, "") || "slayfit_india";
+        S.pinterest.connected = true;
+        S.pinterest.username = uname;
+        const board = PINTEREST_BOARDS.find(b => b.id === S.pinterest.activeBoard);
+        if (board && AESTHETICS.includes(board.vibe)) {
+          S.vibe = board.vibe;
+        }
+        save();
+        showPinModal = false;
+        render();
+        toast(`📌 Synced Pinterest board: ${board ? board.name : "Inspo"}!`);
+      },
+
+      disconnectPinterest() {
+        S.pinterest.connected = false;
+        save();
+        showPinModal = false;
+        render();
+        toast("Pinterest disconnected.");
+      },
+
+      // Create Tab Actions
+      genOutfit() {
+        generateOutfit();
+        render();
+      },
+
+      toggleLock(cat) {
+        lockedCats[cat] = !lockedCats[cat];
+        render();
+      },
+
+      sendToShare() {
+        if (!createdFit.length) return;
+        shareDraft = {
+          caption: `Styled my ${S.vibe} look on Slay Fit ✨`,
+          vibe: S.vibe,
+          hashtags: `${AESTHETIC_TAGS[S.vibe] || "#ootd"} #ootd #slayfit`,
+          ootdImg: "",
+          items: createdFit.map(i => ({
+            name: i.name,
+            cat: i.cat,
+            color: i.color,
+            style: i.style,
+            price: i.price || "",
+            store: i.store || "Myntra",
+            url: i.url || "",
+            img: i.img || ""
+          }))
+        };
+        S.tab = "share";
+        render();
+        toast("Outfit pre-filled! Add a caption & publish.");
+      },
+
+      saveCreatedToWishlist() {
+        if (!createdFit.length) return;
+        const id = "wish_" + Date.now();
+        S.wishlist.unshift({
+          id,
+          handle: S.handle,
+          vibe: S.vibe,
+          hashtags: [AESTHETIC_TAGS[S.vibe] || "#ootd", "#slayfit"],
+          caption: `AI-styled ${S.vibe} look from my closet`,
+          likes: 0,
+          items: createdFit.map(i => ({ ...i }))
+        });
+        save();
+        toast("🔖 Saved to Profile → Wishlist!");
+      },
+
+      async getAiStylistTips() {
+        if (!createdFit.length || aiBusy) return;
+        aiBusy = true;
+        render();
+        try {
+          const desc = createdFit.map(i => `${i.name} (${i.color}, ${i.style})`).join(", ");
+          const res = await callGemini({
+            contents: [{
+              parts: [{
+                text: `You are a Gen Z Indian high-fashion stylist. Give 3 short, punchy bullet tips (proportions, layering, or Indian street/weather styling) for this "${S.vibe}" outfit: ${desc}. Keep under 75 words.`
+              }]
+            }]
+          });
+          aiStylistNote = res?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+            "• Play with proportions: boxy top + relaxed bottoms give effortless silhouette.\n• Stack silver rings or a slim chain to sharpen the vibe.\n• Keep footwear clean to anchor the color palette.";
+        } catch (e) {
+          aiStylistNote = "• Balanced proportions! Try a French tuck or cropped layer to define the waistline.\n• Add minimal metallic accessories to elevate the aesthetic.";
+        } finally {
+          aiBusy = false;
+          render();
+        }
+      },
+
+      // Recreate a Pinterest Look
+      uploadPinInspo(el) {
+        const f = el.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const k = 360 / Math.max(im.width, im.height, 360);
+            const c = document.createElement("canvas");
+            c.width = im.width * k;
+            c.height = im.height * k;
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            pinInspoImg = c.toDataURL("image/jpeg", 0.78);
+            render();
+            toast("Pinterest screenshot uploaded!");
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      },
+
+      async recreatePinterestLook() {
+        if (!pinUrlInput.trim() && !pinInspoImg) {
+          toast("Paste a Pinterest Pin URL/vibe or upload an inspo photo first.");
+          return;
+        }
+        pinBusy = true;
+        render();
+
+        const closetSummary = S.items.map(i => ({ id: i.id, name: i.name, cat: i.cat, color: i.color, style: i.style }));
+
+        try {
+          const parts = [{
+            text: `You are Slay Fit's Pinterest Outfit Matcher for Indian Gen Z fashion.
+User Pin URL or vibe notes: "${pinUrlInput || "Inspo image uploaded"}"
+User's current closet items: ${JSON.stringify(closetSummary)}
+
+Analyze the Pinterest inspiration (image if provided, or URL keywords/vibe) and return JSON:
+- "detectedVibe": closest aesthetic from ${JSON.stringify(AESTHETICS)}
+- "summary": 1-2 sentence breakdown of the Pinterest look's silhouette & colors
+- "matchedIds": array of numeric item "id" values from the user's closet that best recreate this look (at most 1 per category)
+- "missingSuggestions": array of up to 2 missing clothing pieces needed to complete the look, each with { "name": string, "cat": "top"|"bottom"|"shoes"|"accessory", "color": string, "price": "₹...", "store": "Myntra"|"Ajio"|"Zara"|"Meesho"|"Snitch" }`
+          }];
+
+          if (pinInspoImg) {
+            parts.push({ inlineData: { mimeType: "image/jpeg", data: pinInspoImg.split(",")[1] } });
+          }
+
+          const res = await callGemini({
+            contents: [{ role: "user", parts }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  detectedVibe: { type: "STRING" },
+                  summary: { type: "STRING" },
+                  matchedIds: { type: "ARRAY", items: { type: "NUMBER" } },
+                  missingSuggestions: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        name: { type: "STRING" },
+                        cat: { type: "STRING" },
+                        color: { type: "STRING" },
+                        price: { type: "STRING" },
+                        store: { type: "STRING" }
+                      },
+                      required: ["name", "cat", "price", "store"]
+                    }
+                  }
+                },
+                required: ["detectedVibe", "summary", "matchedIds", "missingSuggestions"]
+              }
+            }
+          });
+
+          const parsed = JSON.parse(res?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+          const matchedItems = (parsed.matchedIds || [])
+            .map(id => S.items.find(i => i.id === id))
+            .filter(Boolean);
+
+          pinRecreateResult = {
+            detectedVibe: AESTHETICS.includes(parsed.detectedVibe) ? parsed.detectedVibe : S.vibe,
+            summary: parsed.summary || "Matched the core color palette and relaxed silhouette from your Pinterest inspiration.",
+            matchedItems,
+            missingSuggestions: parsed.missingSuggestions || []
+          };
+        } catch (e) {
+          // Smart offline/fallback matcher based on keywords & closet items
+          const q = pinUrlInput.toLowerCase();
+          let guessedVibe = S.vibe;
+          if (q.includes("linen") || q.includes("old") || q.includes("quiet") || q.includes("beige")) guessedVibe = "Old Money";
+          else if (q.includes("y2k") || q.includes("crop") || q.includes("baggy")) guessedVibe = "Y2K";
+          else if (q.includes("kurti") || q.includes("desi") || q.includes("ethnic")) guessedVibe = "Indo-Western";
+          else if (q.includes("grunge") || q.includes("black") || q.includes("boot")) guessedVibe = "Grunge";
+          else if (q.includes("clean") || q.includes("minimal")) guessedVibe = "Clean Girl / Boy";
+
+          const compat = AESTHETIC_COMPAT[guessedVibe] || [guessedVibe];
+          const matchedItems = ["top", "bottom", "shoes", "accessory"]
+            .map(c => S.items.find(i => i.cat === c && compat.includes(i.style)) || S.items.find(i => i.cat === c))
+            .filter(Boolean);
+
+          const missingSuggestions = [];
+          if (!matchedItems.some(i => i.cat === "top")) missingSuggestions.push({ name: `${guessedVibe} Statement Top`, cat: "top", color: "black", price: "₹899", store: "Myntra" });
+          if (!matchedItems.some(i => i.cat === "bottom")) missingSuggestions.push({ name: `${guessedVibe} Relaxed Bottoms`, cat: "bottom", color: "denim", price: "₹1,499", store: "Ajio" });
+          if (!missingSuggestions.length) missingSuggestions.push({ name: `${guessedVibe} Layered Accessory`, cat: "accessory", color: "grey", price: "₹399", store: "Meesho" });
+
+          pinRecreateResult = {
+            detectedVibe: guessedVibe,
+            summary: `Curated a ${guessedVibe} silhouette pairing neutral tones and statement layering inspired by your Pin.`,
+            matchedItems,
+            missingSuggestions
+          };
+        } finally {
+          pinBusy = false;
+          render();
+        }
+      },
+
+      usePinMatchAsOutfit() {
+        if (!pinRecreateResult || !pinRecreateResult.matchedItems.length) return;
+        S.vibe = pinRecreateResult.detectedVibe;
+        createdFit = [...pinRecreateResult.matchedItems];
+        save();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        toast("Loaded recreated Pinterest fit above!");
+      },
+
+      // Share Tab Actions
+      addDraftItem() {
+        shareDraft.items.push({ name: "", cat: "top", color: "black", style: shareDraft.vibe, price: "", store: "Myntra", url: "" });
+        render();
+      },
+
+      removeDraftItem(idx) {
+        shareDraft.items.splice(idx, 1);
+        render();
+      },
+
+      uploadOotd(el) {
+        const f = el.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const k = 440 / Math.max(im.width, im.height, 440);
+            const c = document.createElement("canvas");
+            c.width = im.width * k;
+            c.height = im.height * k;
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            shareDraft.ootdImg = c.toDataURL("image/jpeg", 0.78);
+            render();
+            toast("OOTD photo ready!");
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      },
+
+      publishToFeed() {
+        const validItems = shareDraft.items.filter(i => i.name.trim());
+        if (!validItems.length && !shareDraft.ootdImg) {
+          toast("Add at least one clothing piece or upload an OOTD photo.");
+          return;
+        }
+
+        const parsedTags = (shareDraft.hashtags || "")
+          .split(/[\s,]+/)
+          .map(t => t.trim())
+          .filter(Boolean)
+          .map(t => t.startsWith("#") ? t.toLowerCase() : "#" + t.toLowerCase());
+
+        const newPost = {
+          id: "post_" + Date.now(),
+          handle: S.handle,
+          vibe: shareDraft.vibe,
+          hashtags: parsedTags.length ? parsedTags : [AESTHETIC_TAGS[shareDraft.vibe] || "#ootd", "#slayfit"],
+          caption: shareDraft.caption.trim() || `My ${shareDraft.vibe} fit check ✨`,
+          likes: 1,
+          isUserPost: true,
+          ootdImg: shareDraft.ootdImg,
+          items: validItems.length ? validItems.map(i => ({ ...i, name: i.name.trim() })) : [
+            { name: `${shareDraft.vibe} OOTD Look`, cat: "top", color: "black", style: shareDraft.vibe, price: "", store: "Myntra", url: "" }
+          ]
+        };
+
+        S.feed.unshift(newPost);
+        S.likedIds.push(newPost.id);
+        save();
+
+        // Reset draft
+        shareDraft = {
+          caption: "",
+          vibe: "Streetwear",
+          hashtags: "#streetwear #ootd",
+          ootdImg: "",
+          items: [{ name: "", cat: "top", color: "black", style: "Streetwear", price: "", store: "Myntra", url: "" }]
+        };
+
+        S.tab = "feed";
+        render();
+        setTimeout(() => {
+          const feedEl = $("#reels-feed");
+          if (feedEl) feedEl.scrollTop = 0;
+        }, 40);
+        toast("🚀 Published live to the Reels Feed!");
+      },
+
+      // Profile -> Closet Actions
+      searchCloset(v) {
+        searchQ = v;
+        render();
+        const inp = $('input[type="search"]');
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(v.length, v.length);
+        }
+      },
+
+      filterCloset(c) {
+        filterCat = c;
+        render();
+      },
+
+      addClosetItem() {
+        const name = $("#cl-name").value.trim();
+        if (!name) {
+          $("#cl-name").focus();
+          toast("Enter a clothing piece name.");
+          return;
+        }
+        S.items.unshift({
+          id: Date.now(),
+          name,
+          cat: $("#cl-cat").value,
+          color: $("#cl-col").value,
+          style: $("#cl-sty").value,
+          price: $("#cl-price").value.trim(),
+          store: $("#cl-store").value,
+          url: $("#cl-url").value.trim(),
+          img: pendClosetImg
+        });
+        pendClosetImg = "";
+        save();
+        render();
+        toast("Saved to My Closet!");
+      },
+
+      delCloset(id) {
+        S.items = S.items.filter(i => i.id !== id);
+        save();
+        render();
+        toast("Removed from closet.");
+      },
+
+      loadSampleCloset(autoGenerate = false) {
+        const added = SAMPLE_CLOSET.map((s, idx) => ({
+          id: Date.now() + idx,
+          ...s,
+          img: ""
+        }));
+        S.items = [...added, ...S.items];
+        save();
+        if (autoGenerate) generateOutfit();
+        render();
+        toast("✨ Sample Indian wardrobe loaded!");
+      },
+
+      uploadClosetPhoto(el, mode) {
+        const f = el.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const k = 280 / Math.max(im.width, im.height, 280);
+            const c = document.createElement("canvas");
+            c.width = im.width * k;
+            c.height = im.height * k;
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL("image/jpeg", 0.75);
+            if (mode === "edit" && editingItem) {
+              editingItem.img = dataUrl;
+              renderOverlays();
+            } else {
+              pendClosetImg = dataUrl;
+              render();
+            }
+            toast("Photo ready!");
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      },
+
+      async aiAutoTagCloset() {
+        if (!pendClosetImg || aiBusy) return;
+        aiBusy = true;
+        render();
+        try {
+          const b64 = pendClosetImg.split(",")[1];
+          const res = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [
+                {
+                  text: `Analyze this clothing photo and return JSON with:
+- "name": concise item name (max 4 words)
+- "cat": strictly one of ${JSON.stringify(Object.keys(CATS))}
+- "color": strictly closest match from ${JSON.stringify(Object.keys(COLORS))}
+- "style": strictly closest match from ${JSON.stringify(AESTHETICS)}`
+                },
+                { inlineData: { mimeType: "image/jpeg", data: b64 } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  name: { type: "STRING" },
+                  cat: { type: "STRING" },
+                  color: { type: "STRING" },
+                  style: { type: "STRING" }
+                },
+                required: ["name", "cat", "color", "style"]
+              }
+            }
+          });
+          const parsed = JSON.parse(res?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+          aiBusy = false;
+          render();
+          if (parsed.name && $("#cl-name")) $("#cl-name").value = parsed.name;
+          if (CATS[parsed.cat] && $("#cl-cat")) $("#cl-cat").value = parsed.cat;
+          if (COLORS[parsed.color] && $("#cl-col")) $("#cl-col").value = parsed.color;
+          if (AESTHETICS.includes(parsed.style) && $("#cl-sty")) $("#cl-sty").value = parsed.style;
+          toast("✨ AI auto-filled clothing tags!");
+        } catch (e) {
+          aiBusy = false;
+          render();
+          toast("Could not analyze photo right now.");
+        }
+      },
+
+      openEdit(id) {
+        const found = S.items.find(i => i.id === id);
+        if (!found) return;
+        editingItem = { ...found };
+        renderOverlays();
+      },
+
+      saveEdit() {
+        if (!editingItem) return;
+        const name = $("#ed-name").value.trim();
+        if (!name) return;
+        const idx = S.items.findIndex(i => i.id === editingItem.id);
+        if (idx !== -1) {
+          S.items[idx] = {
+            ...editingItem,
+            name,
+            cat: $("#ed-cat").value,
+            color: $("#ed-col").value,
+            style: $("#ed-sty").value,
+            price: $("#ed-price").value.trim(),
+            store: $("#ed-store").value,
+            url: $("#ed-url").value.trim()
+          };
+          save();
+        }
+        editingItem = null;
+        render();
+        toast("Closet item updated!");
+      },
+
+      theme() {
+        const d = document.documentElement;
+        const nx = d.dataset.theme === "dark" ? "light" : "dark";
+        d.dataset.theme = nx;
+        try { localStorage.setItem("slayfit-theme", nx); } catch (e) {}
+      }
+    };
+
+    // Initial render + deep-link support (#post=<id>)
+    render();
+    if (window.location.hash.startsWith("#post=")) {
+      const targetId = decodeURIComponent(window.location.hash.slice(6));
+      setTimeout(() => {
+        const el = document.getElementById("reel-" + targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  </script>
+</body>
+</html>
